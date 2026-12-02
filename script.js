@@ -320,8 +320,8 @@
   function initBackgroundMusic() {
     if (!bgMusic) return;
 
-    const TARGET_VOLUME = 0.42;
-    const FADE_MS = 1600;
+    const TARGET_VOLUME = 0.72;
+    const FADE_MS = 700;
     let userMuted = false;
     let pausedByVisibility = false;
     let fadeRaf = null;
@@ -342,12 +342,12 @@
     function fadeVolumeIn() {
       if (fadeRaf) cancelAnimationFrame(fadeRaf);
       const startTime = performance.now();
-      bgMusic.volume = 0;
+      bgMusic.volume = 0.1;
 
       function step(now) {
         const progress = Math.min(1, (now - startTime) / FADE_MS);
         const eased = 1 - Math.pow(1 - progress, 2);
-        bgMusic.volume = TARGET_VOLUME * eased;
+        bgMusic.volume = 0.1 + (TARGET_VOLUME - 0.1) * eased;
         if (progress < 1 && !bgMusic.paused) {
           fadeRaf = requestAnimationFrame(step);
         } else {
@@ -363,6 +363,7 @@
       unlockBound = false;
       document.removeEventListener("pointerdown", handleFirstGesture, true);
       document.removeEventListener("touchstart", handleFirstGesture, true);
+      document.removeEventListener("touchend", handleFirstGesture, true);
       document.removeEventListener("click", handleFirstGesture, true);
       document.removeEventListener("keydown", handleFirstGesture, true);
     }
@@ -403,9 +404,15 @@
       unlockBound = true;
       document.addEventListener("pointerdown", handleFirstGesture, { capture: true, passive: true });
       document.addEventListener("touchstart", handleFirstGesture, { capture: true, passive: true });
+      document.addEventListener("touchend", handleFirstGesture, { capture: true, passive: true });
       document.addEventListener("click", handleFirstGesture, { capture: true, passive: true });
       document.addEventListener("keydown", handleFirstGesture, { capture: true });
     }
+
+    bgMusic.addEventListener("playing", () => {
+      removeUnlockListeners();
+      updateSoundButton(true, false);
+    });
 
     if (soundToggleBtn) {
       soundToggleBtn.addEventListener("click", () => {
@@ -440,8 +447,12 @@
       }
     });
 
-    bgMusic.volume = 0;
-    startPlayback();
+    bgMusic.volume = TARGET_VOLUME;
+    if (bgMusic.paused) {
+      startPlayback();
+    } else {
+      updateSoundButton(true, false);
+    }
   }
 
   // Boot
