@@ -36,7 +36,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body class="is-intro-active">
   <!-- Ambient Background Layers -->
@@ -99,6 +99,22 @@
       <span class="skip-intro-en" dir="ltr">Skip Intro</span>
     </button>
   </section>
+
+  <!-- Subtle Floating Background Music Control -->
+  <button
+    type="button"
+    id="soundToggleBtn"
+    class="sound-toggle-btn"
+    aria-label="پخش موسیقی"
+    aria-pressed="false"
+  >
+    <span class="sound-waves" aria-hidden="true">
+      <span class="sound-bar"></span>
+      <span class="sound-bar"></span>
+      <span class="sound-bar"></span>
+    </span>
+    <span class="sound-label">موسیقی</span>
+  </button>
 
   <!-- =========================================================
        MAIN LUXURY DIGITAL INVITATION
@@ -269,6 +285,11 @@
   <!-- Minimal Toast Feedback -->
   <div id="toast" class="luxury-toast" role="status" aria-live="polite" aria-hidden="true"></div>
 
-  <script src="script.js"></script>
+  <!-- Ambient Background Music -->
+  <audio id="bgMusic" loop preload="auto" playsinline>
+    <source src="music.wav?v=1" type="audio/wav" />
+  </audio>
+
+  <script src="script.js?v=2"></script>
 </body>
 </html>

@@ -18,6 +18,8 @@
   const toastEl = document.getElementById("toast");
   const pointerLight = document.getElementById("pointerLight");
   const canvas = document.getElementById("goldDustCanvas");
+  const bgMusic = document.getElementById("bgMusic");
+  const soundToggleBtn = document.getElementById("soundToggleBtn");
 
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -312,8 +314,139 @@
     }
   });
 
+  // =========================================================
+  // CALM AMBIENT BACKGROUND MUSIC (Autoplay + Gesture Fallback)
+  // =========================================================
+  function initBackgroundMusic() {
+    if (!bgMusic) return;
+
+    const TARGET_VOLUME = 0.42;
+    const FADE_MS = 1600;
+    let userMuted = false;
+    let pausedByVisibility = false;
+    let fadeRaf = null;
+    let unlockBound = false;
+
+    function updateSoundButton(playing, waiting = false) {
+      if (!soundToggleBtn) return;
+      soundToggleBtn.classList.toggle("is-playing", playing);
+      soundToggleBtn.classList.toggle("is-waiting", waiting && !playing);
+      soundToggleBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+      soundToggleBtn.setAttribute("aria-label", playing ? "قطع موسیقی" : "پخش موسیقی");
+      const label = soundToggleBtn.querySelector(".sound-label");
+      if (label) {
+        label.textContent = playing ? "در حال پخش" : "موسیقی";
+      }
+    }
+
+    function fadeVolumeIn() {
+      if (fadeRaf) cancelAnimationFrame(fadeRaf);
+      const startTime = performance.now();
+      bgMusic.volume = 0;
+
+      function step(now) {
+        const progress = Math.min(1, (now - startTime) / FADE_MS);
+        const eased = 1 - Math.pow(1 - progress, 2);
+        bgMusic.volume = TARGET_VOLUME * eased;
+        if (progress < 1 && !bgMusic.paused) {
+          fadeRaf = requestAnimationFrame(step);
+        } else {
+          fadeRaf = null;
+        }
+      }
+
+      fadeRaf = requestAnimationFrame(step);
+    }
+
+    function removeUnlockListeners() {
+      if (!unlockBound) return;
+      unlockBound = false;
+      document.removeEventListener("pointerdown", handleFirstGesture, true);
+      document.removeEventListener("touchstart", handleFirstGesture, true);
+      document.removeEventListener("click", handleFirstGesture, true);
+      document.removeEventListener("keydown", handleFirstGesture, true);
+    }
+
+    function startPlayback() {
+      const playPromise = bgMusic.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        return playPromise
+          .then(() => {
+            removeUnlockListeners();
+            fadeVolumeIn();
+            updateSoundButton(true, false);
+            return true;
+          })
+          .catch(() => {
+            updateSoundButton(false, true);
+            bindUnlockListeners();
+            return false;
+          });
+      }
+      removeUnlockListeners();
+      fadeVolumeIn();
+      updateSoundButton(true, false);
+      return Promise.resolve(true);
+    }
+
+    function handleFirstGesture(event) {
+      if (soundToggleBtn && soundToggleBtn.contains(event.target)) return;
+      if (userMuted || !bgMusic.paused) {
+        removeUnlockListeners();
+        return;
+      }
+      startPlayback();
+    }
+
+    function bindUnlockListeners() {
+      if (unlockBound || userMuted) return;
+      unlockBound = true;
+      document.addEventListener("pointerdown", handleFirstGesture, { capture: true, passive: true });
+      document.addEventListener("touchstart", handleFirstGesture, { capture: true, passive: true });
+      document.addEventListener("click", handleFirstGesture, { capture: true, passive: true });
+      document.addEventListener("keydown", handleFirstGesture, { capture: true });
+    }
+
+    if (soundToggleBtn) {
+      soundToggleBtn.addEventListener("click", () => {
+        removeUnlockListeners();
+        if (bgMusic.paused) {
+          userMuted = false;
+          pausedByVisibility = false;
+          startPlayback();
+        } else {
+          if (fadeRaf) {
+            cancelAnimationFrame(fadeRaf);
+            fadeRaf = null;
+          }
+          userMuted = true;
+          pausedByVisibility = false;
+          bgMusic.pause();
+          updateSoundButton(false, false);
+        }
+      });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (!bgMusic.paused) {
+          pausedByVisibility = true;
+          bgMusic.pause();
+          updateSoundButton(false, false);
+        }
+      } else if (pausedByVisibility && !userMuted) {
+        pausedByVisibility = false;
+        startPlayback();
+      }
+    });
+
+    bgMusic.volume = 0;
+    startPlayback();
+  }
+
   // Boot
   startIntroSequence();
   initPointerLight();
   initGoldParticles();
+  initBackgroundMusic();
 })();
