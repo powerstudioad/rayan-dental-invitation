@@ -1,0 +1,1039 @@
+/* =========================================================
+   Rayan Dental Clinic — Luxury Digital Grand Opening Invitation
+   Palette: Warm Ivory, Soft Cream, Champagne Gold, Subtle Beige
+   ========================================================= */
+
+:root {
+  --ivory: #fcf9f3;
+  --cream: #f6efe2;
+  --cream-deep: #ede2cf;
+  --beige: #e4d4b9;
+  --gold-light: #ebcb88;
+  --gold-brand: #cc902c;
+  --gold-champagne: #d4a14a;
+  --gold-rich: #a8721d;
+  --gold-deep: #7f5512;
+  --ink-primary: #2e2419;
+  --ink-secondary: #5f4f3d;
+  --ink-muted: #8a7863;
+
+  --font-fa: "Vazirmatn", "Vazir", "Tahoma", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-en: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk: cubic-bezier(0.37, 0, 0.63, 1);
+
+  --card-shadow:
+    0 24px 60px -18px rgba(102, 72, 26, 0.16),
+    0 8px 24px -10px rgba(204, 144, 44, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle at 18% 14%, rgba(255, 252, 245, 0.92) 0%, transparent 52%),
+    radial-gradient(circle at 84% 86%, rgba(226, 206, 171, 0.34) 0%, transparent 55%),
+    linear-gradient(155deg, #fbf8f2 0%, #f4ede0 54%, #ede2d0 100%);
+  color: var(--ink-primary);
+  font-family: var(--font-fa);
+  line-height: 1.85;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+body.is-intro-active {
+  overflow: hidden;
+}
+
+/* =========================================================
+   AMBIENT BACKDROP & PARTICLES
+   ========================================================= */
+
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.ambient-glow--top {
+  width: min(72vw, 520px);
+  height: min(72vw, 520px);
+  top: -18%;
+  right: -14%;
+  background: radial-gradient(circle, rgba(235, 203, 136, 0.36) 0%, rgba(235, 203, 136, 0) 70%);
+  animation: gentleFloat 14s var(--ease-silk) infinite alternate;
+}
+
+.ambient-glow--bottom {
+  width: min(80vw, 580px);
+  height: min(80vw, 580px);
+  bottom: -22%;
+  left: -16%;
+  background: radial-gradient(circle, rgba(204, 144, 44, 0.2) 0%, rgba(204, 144, 44, 0) 72%);
+  animation: gentleFloat 17s var(--ease-silk) infinite alternate-reverse;
+}
+
+.ambient-pointer-light {
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 203, 136, 0.22) 0%, rgba(235, 203, 136, 0) 68%);
+  transform: translate3d(-50%, -50%, 0);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ambient-pointer-light.is-visible {
+    opacity: 1;
+  }
+}
+
+.gold-dust-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* =========================================================
+   CINEMATIC INTRO SEQUENCE (Approx. 3.5s)
+   ========================================================= */
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: transparent;
+  transition: visibility 0s linear 0s;
+}
+
+.intro-overlay.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Bi-parting Luxury Silk Curtains */
+.intro-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 252, 246, 0.94) 0%, rgba(245, 238, 226, 0.98) 65%, #ede3d3 100%);
+  transition:
+    transform 1.05s var(--ease-luxury),
+    opacity 0.9s ease;
+  will-change: transform, opacity;
+  z-index: 1;
+}
+
+.intro-curtain--left {
+  left: 0;
+  border-right: 1px solid rgba(204, 144, 44, 0.25);
+}
+
+.intro-curtain--right {
+  right: 0;
+  border-left: 1px solid rgba(204, 144, 44, 0.25);
+}
+
+.intro-overlay.is-curtain-opening .intro-curtain--left {
+  transform: translateX(-104%);
+  opacity: 0.7;
+}
+
+.intro-overlay.is-curtain-opening .intro-curtain--right {
+  transform: translateX(104%);
+  opacity: 0.7;
+}
+
+.intro-stage {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 440px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+  transition:
+    opacity 0.65s var(--ease-luxury),
+    transform 0.75s var(--ease-luxury);
+}
+
+.intro-overlay.is-curtain-opening .intro-stage {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.intro-line-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.intro-gold-line {
+  display: block;
+  width: min(76%, 280px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(204, 144, 44, 0) 0%,
+    rgba(204, 144, 44, 0.85) 25%,
+    rgba(235, 203, 136, 1) 50%,
+    rgba(204, 144, 44, 0.85) 75%,
+    rgba(204, 144, 44, 0) 100%
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: drawGoldLine 1.05s var(--ease-luxury) 0.18s forwards;
+}
+
+.intro-gold-line--delayed {
+  width: min(56%, 190px);
+  animation-delay: 0.45s;
+}
+
+.intro-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  animation: introBrandFade 1.05s var(--ease-luxury) 0.65s forwards;
+}
+
+.intro-logo-wrap {
+  position: relative;
+  width: clamp(132px, 34vw, 168px);
+  height: clamp(132px, 34vw, 168px);
+  display: grid;
+  place-items: center;
+}
+
+.intro-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 18px rgba(204, 144, 44, 0.18));
+}
+
+/* Golden light reflection masked strictly to the logo strokes */
+.intro-logo-shimmer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    rgba(255, 255, 255, 0) 28%,
+    rgba(255, 245, 214, 0.82) 50%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  background-size: 240% 100%;
+  background-position: 140% 0;
+  -webkit-mask-image: url("logo.png");
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-image: url("logo.png");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  animation: introShimmerSweep 1.55s var(--ease-silk) 1.35s forwards;
+}
+
+.intro-title-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.intro-fa-name {
+  font-family: var(--font-fa);
+  font-size: clamp(1.3rem, 4.8vw, 1.65rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-primary);
+  position: relative;
+}
+
+/* Subtle Skip Intro Control */
+.skip-intro-btn {
+  position: fixed;
+  bottom: max(24px, env(safe-area-inset-bottom, 24px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 52;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(204, 144, 44, 0.36);
+  background: rgba(252, 249, 243, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ink-secondary);
+  font-family: var(--font-fa);
+  font-size: 0.78rem;
+  font-weight: 400;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeInSoft 0.7s ease 0.55s forwards;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.4s ease;
+}
+
+.skip-intro-btn:hover,
+.skip-intro-btn:focus-visible {
+  border-color: rgba(204, 144, 44, 0.8);
+  color: var(--ink-primary);
+  background: rgba(252, 249, 243, 0.96);
+  transform: translateX(-50%) translateY(-1px);
+  outline: none;
+}
+
+.skip-intro-en {
+  font-family: var(--font-en);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-rich);
+}
+
+.skip-intro-sep {
+  color: var(--gold-brand);
+}
+
+.intro-overlay.is-curtain-opening .skip-intro-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =========================================================
+   MAIN INVITATION SHELL & CARD
+   ========================================================= */
+
+.invitation-shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top, 20px)) 16px max(24px, env(safe-area-inset-bottom, 24px));
+}
+
+.invitation-card {
+  position: relative;
+  width: min(100%, 490px);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 254, 250, 0.98) 0%, rgba(250, 245, 236, 0.96) 56%, rgba(244, 236, 223, 0.97) 100%);
+  border-radius: 22px;
+  padding: clamp(36px, 6.5vw, 56px) clamp(24px, 6vw, 46px);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.965) translateY(14px);
+  clip-path: inset(3% 3% 3% 3% round 22px);
+  transition:
+    opacity 1.05s var(--ease-luxury),
+    transform 1.15s var(--ease-luxury),
+    clip-path 1.15s var(--ease-luxury);
+  will-change: opacity, transform, clip-path;
+}
+
+body.is-revealed .invitation-card {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  clip-path: inset(0% 0% 0% 0% round 22px);
+}
+
+/* Delicate Double Metallic Foil Borders */
+.card-border-outer {
+  position: absolute;
+  inset: 10px;
+  border-radius: 15px;
+  border: 1px solid rgba(204, 144, 44, 0.34);
+  pointer-events: none;
+}
+
+.card-border-inner {
+  position: absolute;
+  inset: 16px;
+  border-radius: 11px;
+  border: 0.5px solid rgba(204, 144, 44, 0.2);
+  pointer-events: none;
+}
+
+/* Subtle Corner L-Bracket Hairlines */
+.corner-ornament {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(204, 144, 44, 0.6);
+  border-style: solid;
+  border-width: 0;
+}
+
+.corner-ornament--tr {
+  top: -1px;
+  right: -1px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+  border-top-right-radius: 4px;
+}
+
+.corner-ornament--tl {
+  top: -1px;
+  left: -1px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+  border-top-left-radius: 4px;
+}
+
+.corner-ornament--br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+  border-bottom-right-radius: 4px;
+}
+
+.corner-ornament--bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+  border-bottom-left-radius: 4px;
+}
+
+/* Gentle ambient light sweep across card surface */
+.card-foil-sheen {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0) 42%,
+    rgba(235, 214, 170, 0.14) 50%,
+    rgba(255, 255, 255, 0) 58%
+  );
+  transform: translateX(-60%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+body.is-revealed .card-foil-sheen {
+  animation: cardSheenLoop 11s var(--ease-silk) 1.6s infinite;
+}
+
+.card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* =========================================================
+   STAGGERED REVEAL MOTION
+   ========================================================= */
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.9s var(--ease-luxury) var(--reveal-delay, 0s),
+    transform 0.95s var(--ease-luxury) var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+
+body.is-revealed .reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   TYPOGRAPHY & HIERARCHY
+   ========================================================= */
+
+.card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(20px, 4vw, 28px);
+}
+
+.card-logo-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(100%, 280px);
+}
+
+.logo-wing {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(204, 144, 44, 0) 0%,
+    rgba(204, 144, 44, 0.72) 100%
+  );
+}
+
+.logo-wing--end {
+  background: linear-gradient(
+    90deg,
+    rgba(204, 144, 44, 0.72) 0%,
+    rgba(204, 144, 44, 0) 100%
+  );
+}
+
+.card-logo-frame {
+  position: relative;
+  width: clamp(102px, 26vw, 124px);
+  height: clamp(102px, 26vw, 124px);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.card-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(204, 144, 44, 0.16));
+}
+
+.brand-en-subtitle {
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-rich);
+}
+
+/* Hero Typography */
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: clamp(24px, 5vw, 34px);
+}
+
+.invite-eyebrow {
+  font-family: var(--font-fa);
+  font-size: clamp(0.98rem, 3.2vw, 1.15rem);
+  font-weight: 300;
+  letter-spacing: 0;
+  color: var(--ink-secondary);
+  margin-bottom: 14px;
+}
+
+.ornamental-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(72%, 220px);
+  margin-bottom: 16px;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(204, 144, 44, 0.05) 0%,
+    rgba(204, 144, 44, 0.78) 50%,
+    rgba(204, 144, 44, 0.05) 100%
+  );
+}
+
+.divider-diamond {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--gold-brand);
+  transform: rotate(45deg);
+  background: var(--ivory);
+  flex-shrink: 0;
+}
+
+.clinic-title {
+  font-family: var(--font-fa);
+  font-size: clamp(2rem, 7.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--gold-deep);
+  padding-inline: 4px;
+}
+
+.shimmer-gold-text {
+  background: linear-gradient(
+    115deg,
+    #825612 0%,
+    #b87d20 26%,
+    #e5bc69 48%,
+    #cc902c 68%,
+    #825612 100%
+  );
+  background-size: 220% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.is-revealed .shimmer-gold-text {
+  animation: gentleGoldShimmer 7.5s var(--ease-silk) 1.5s infinite alternate;
+}
+
+/* Minimal Date & Time Block */
+.schedule-section {
+  width: 100%;
+  margin-bottom: clamp(22px, 4.5vw, 28px);
+}
+
+.schedule-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: clamp(12px, 4vw, 22px);
+  padding: 15px clamp(14px, 4vw, 24px);
+  width: min(100%, 380px);
+  border-top: 1px solid rgba(204, 144, 44, 0.34);
+  border-bottom: 1px solid rgba(204, 144, 44, 0.34);
+  background: linear-gradient(
+    90deg,
+    rgba(246, 239, 226, 0) 0%,
+    rgba(235, 218, 187, 0.38) 50%,
+    rgba(246, 239, 226, 0) 100%
+  );
+}
+
+.schedule-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.schedule-value {
+  font-family: var(--font-fa);
+  font-size: clamp(1rem, 3.6vw, 1.14rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-primary);
+}
+
+.schedule-divider {
+  width: 1px;
+  height: 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(204, 144, 44, 0) 0%,
+    rgba(204, 144, 44, 0.72) 50%,
+    rgba(204, 144, 44, 0) 100%
+  );
+}
+
+/* Spacer */
+.section-spacer-line {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(20px, 4vw, 26px);
+}
+
+.hairline-grad {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(204, 144, 44, 0) 0%,
+    rgba(204, 144, 44, 0.78) 50%,
+    rgba(204, 144, 44, 0) 100%
+  );
+}
+
+/* Address Layout */
+.address-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(26px, 5.5vw, 34px);
+}
+
+.location-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(204, 144, 44, 0.36);
+  background: rgba(252, 249, 243, 0.88);
+  box-shadow: 0 4px 14px rgba(204, 144, 44, 0.1);
+}
+
+.address-lines {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.address-primary {
+  font-family: var(--font-fa);
+  font-size: clamp(0.95rem, 3.3vw, 1.05rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-primary);
+}
+
+.address-secondary {
+  font-family: var(--font-fa);
+  font-size: clamp(0.88rem, 3vw, 0.96rem);
+  font-weight: 300;
+  letter-spacing: 0;
+  color: var(--ink-secondary);
+}
+
+/* =========================================================
+   INTERACTIVE LUXURY MICRO-ACTIONS
+   ========================================================= */
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.luxury-action-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(204, 144, 44, 0.36);
+  background: rgba(255, 252, 246, 0.65);
+  color: var(--ink-secondary);
+  font-family: var(--font-fa);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.35s var(--ease-luxury),
+    border-color 0.35s ease,
+    color 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.btn-icon {
+  color: var(--gold-brand);
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease-luxury);
+}
+
+.btn-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 25%,
+    rgba(235, 203, 136, 0.38) 50%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.7s var(--ease-luxury);
+  pointer-events: none;
+}
+
+.luxury-action-btn:hover,
+.luxury-action-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(204, 144, 44, 0.78);
+  color: var(--ink-primary);
+  background: rgba(255, 253, 249, 0.96);
+  box-shadow: 0 8px 20px -8px rgba(204, 144, 44, 0.28);
+  outline: none;
+}
+
+.luxury-action-btn:hover .btn-shimmer,
+.luxury-action-btn:focus-visible .btn-shimmer {
+  transform: translateX(110%);
+}
+
+.luxury-action-btn:hover .btn-icon {
+  transform: scale(1.08);
+}
+
+.luxury-action-btn:active {
+  transform: translateY(0);
+}
+
+.card-signature {
+  margin-top: 2px;
+}
+
+.replay-link {
+  background: none;
+  border: none;
+  padding: 4px 10px;
+  font-family: var(--font-fa);
+  font-size: 0.74rem;
+  font-weight: 300;
+  color: var(--ink-muted);
+  cursor: pointer;
+  letter-spacing: 0;
+  transition: color 0.3s ease, opacity 0.3s ease;
+  opacity: 0.8;
+}
+
+.replay-link:hover,
+.replay-link:focus-visible {
+  color: var(--gold-rich);
+  opacity: 1;
+  outline: none;
+}
+
+/* =========================================================
+   TOAST NOTIFICATION
+   ========================================================= */
+
+.luxury-toast {
+  position: fixed;
+  bottom: max(22px, env(safe-area-inset-bottom, 22px));
+  left: 50%;
+  transform: translateX(-50%) translateY(14px);
+  z-index: 60;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(204, 144, 44, 0.45);
+  background: rgba(252, 249, 243, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 28px -8px rgba(102, 72, 26, 0.18);
+  color: var(--ink-primary);
+  font-family: var(--font-fa);
+  font-size: 0.82rem;
+  font-weight: 400;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.35s var(--ease-luxury),
+    transform 0.35s var(--ease-luxury);
+}
+
+.luxury-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* =========================================================
+   KEYFRAMES
+   ========================================================= */
+
+@keyframes drawGoldLine {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes introBrandFade {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes introShimmerSweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -60% 0;
+  }
+}
+
+@keyframes fadeInSoft {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gentleGoldShimmer {
+  0% {
+    background-position: 110% 0;
+  }
+  100% {
+    background-position: -30% 0;
+  }
+}
+
+@keyframes cardSheenLoop {
+  0%,
+  12% {
+    transform: translateX(-65%);
+  }
+  42%,
+  100% {
+    transform: translateX(65%);
+  }
+}
+
+@keyframes gentleFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+/* =========================================================
+   MOBILE & SMALL VIEWPORT TUNING
+   ========================================================= */
+
+@media (max-width: 420px) {
+  .invitation-card {
+    border-radius: 18px;
+    padding: 32px 20px 28px;
+  }
+
+  .card-border-outer {
+    inset: 8px;
+    border-radius: 12px;
+  }
+
+  .card-border-inner {
+    inset: 13px;
+    border-radius: 9px;
+  }
+
+  .brand-en-subtitle {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+  }
+
+  .schedule-frame {
+    padding: 13px 14px;
+    gap: 12px;
+  }
+
+  .card-actions {
+    gap: 8px;
+  }
+
+  .luxury-action-btn {
+    padding: 8px 13px;
+    font-size: 0.78rem;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY: PREFERS REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ambient-glow,
+  .ambient-pointer-light,
+  .gold-dust-canvas,
+  .card-foil-sheen {
+    display: none !important;
+  }
+
+  .intro-overlay {
+    display: none !important;
+  }
+
+  .invitation-card {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .replay-link {
+    display: none !important;
+  }
+}
