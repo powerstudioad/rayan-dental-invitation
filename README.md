@@ -14,3 +14,8 @@ Minimalist, luxury animated digital invitation website for the grand opening of 
 ```bash
 python3 -m http.server 8090
 ```
+
+## Dual Deployment
+
+- **VPS IP Access:** Served via the existing Dockerized Nginx container on `http://91.107.132.185:8090`.
+- **GitHub Pages (HTTPS):** Automatically deployed from the `main` branch via [deploy-pages.yml](.github/workflows/deploy-pages.yml) to `https://powerstudioad.github.io/rayan-dental-invitation/`. Pushing updates to `main` publishes to GitHub Pages without modifying the VPS server configuration.
