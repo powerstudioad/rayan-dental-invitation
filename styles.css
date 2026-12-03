@@ -720,7 +720,7 @@ body.is-revealed .shimmer-gold-text {
   flex-wrap: nowrap;
   gap: clamp(12px, 4vw, 22px);
   padding: 15px clamp(14px, 4vw, 24px);
-  width: min(100%, 380px);
+  width: min(100%, 400px);
   border-top: 1px solid rgba(204, 144, 44, 0.34);
   border-bottom: 1px solid rgba(204, 144, 44, 0.34);
   background: linear-gradient(
@@ -739,9 +739,10 @@ body.is-revealed .shimmer-gold-text {
 
 .schedule-value {
   font-family: var(--font-fa);
-  font-size: clamp(1rem, 3.6vw, 1.14rem);
+  font-size: clamp(0.9rem, 3.4vw, 1.12rem);
   font-weight: 500;
   letter-spacing: 0;
+  white-space: nowrap;
   color: var(--ink-primary);
 }
 
